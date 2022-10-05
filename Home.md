@@ -17,4 +17,6 @@ The script will then loop over each spectrum. If the prior temperature indicates
 Data is saved, if this option is set in the setup file, and the bestfit and corner plots are created.
 
 # Running on Sciama
-Use the 
+Use the `#SBATCH --array=[0-92]%10` line in the .sh script to edit how many jobs you want to run and limit how many run at once.
+
+For example, the above will firstly create 10 jobs and provide each with an input starting with 0 for the first job and 9 for the tenth job. Each number will be provided as input and select the row of IDs in the 2D array in `nums_todo.npz`. If each row contains too many IDs, then the job will run out of memory or will eventually fail as it has run out of time. Once the first batch of spectra have finished, the scheduler will start running with input 10, then 11, 12... up to 92. The maximum number is 999. 
